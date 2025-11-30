@@ -1,0 +1,11 @@
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\bin\Debug\BTL_TKHTN.exe.config
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\bin\Debug\BTL_TKHTN.exe
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\bin\Debug\BTL_TKHTN.pdb
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.csproj.AssemblyReference.cache
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.Properties.Resources.resources
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.csproj.GenerateResource.cache
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.csproj.CoreCompileInputs.cache
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.exe
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.pdb
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.exe.config
+D:\VStudio\BTL_TKHTN\BTL_TKHTN\BTL_TKHTN\obj\Debug\BTL_TKHTN.BTL_TKHTN.resources

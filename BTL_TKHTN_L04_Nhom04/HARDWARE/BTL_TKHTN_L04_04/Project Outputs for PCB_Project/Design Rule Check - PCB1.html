@@ -1,0 +1,726 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD24\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">11/20/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12:09:14 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc" class="file"><acronym title="D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc">D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">126</td></tr>
+</table>
+</td>
+</table><a name="IDFHX2E0QVDCUEG0JVSC5NDJ2UBKLXVNHZFNWSXNNE5MG1FAQJERKC"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKSPCF1RJWSVNFHYVW32JRY0VAJKRTPEKMIHDRLEPQVYNTJFNJZVG">Clearance Constraint (Gap=0.5mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID2OP2C3CSI350HV4NCBFH0EONYCQ1LKIZU2JYAHKS5JEFMT11ALFN">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDV43R5RGNTAFNMOBH35GR2Z52MCPNAE0IBRKEIEOO2E1AW1MWWXRC">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXG4EDZJMHQCKLBT0ABWBES12IG4VD2T4S1HGB5MDHF2ESUMP5UHO">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBIGFBR2MU13KJGKPFWOG4SDOCI0QTOCGX5NC1ZGA1X0WKV4S23UC">Width Constraint (Min=0.3mm) (Max=0.8mm) (Preferred=0.5mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID5RMZL4ZOFSJRO45CZHGS0APNLDLO4HKWKPR1LOELB0E3O40PELIJ">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDT305IDHTRLMZFJGRYQTGXM1JCW1GCUYVHQGEUKNCLXN3VLNS44E">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID1GDWCYVELN2ZW2HUXTWJW4APHY0HLNFT2Z51LJWKBPG3KGUWBN">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">20</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFXIDLII0RQOJEMY3L2ILHAG5PDUAK1YCGZ4DYO0FBZICHLOJTTL">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXVZENVOXH2PNDDMAZDGOIXLAUBM0IZWUXZMZ1OJGAY4UV1VUMUN">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">88</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZ55QIRGACB4HB0BD1ED3GMI5SQ4RWHQK0RC1WNJQRNABOV2IKNG">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">10</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSDJJ4TAQC2AMGD3UZYW25PIXKBH3O3IRC0PMZPPYSNFA1R50QXUJ">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDP00DVWQLZG3GBJ5RUBDFQFNLLLD0MWHBAYL4SUNNYNXEEFDB5OMI">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">126</td>
+</tr>
+</table><br><a name="IDV43R5RGNTAFNMOBH35GR2Z52MCPNAE0IBRKEIEOO2E1AW1MWWXRC"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1100mil|Location2.X=1909.897mil|Location1.Y=2440mil|Location2.Y=2714.896mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1100mil|Location2.X=1909.897mil|Location1.Y=2440mil|Location2.Y=2714.896mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C?-1(30.48mm,64.516mm) on Multi-Layer And Track (45.847mm,66.294mm)(45.971mm,66.418mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110mil|Location2.X=3115.428mil|Location1.Y=2555mil|Location2.Y=3121mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2110mil|Location2.X=3115.428mil|Location1.Y=2555mil|Location2.Y=3121mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Track (56.134mm,65.659mm)(56.134mm,67.437mm) on Bottom Layer And Pad U2-39(76.592mm,76.733mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDT305IDHTRLMZFJGRYQTGXM1JCW1GCUYVHQGEUKNCLXN3VLNS44E"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=608.351mil|Location2.X=731.649mil|Location1.Y=4593.351mil|Location2.Y=4716.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=608.351mil|Location2.X=731.649mil|Location1.Y=4593.351mil|Location2.Y=4716.649mil|Absolute=True">Hole Size Constraint: (3.1mm &gt; 2.54mm) Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer Actual Hole Size = 3.1mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=603.351mil|Location2.X=726.649mil|Location1.Y=2188.351mil|Location2.Y=2311.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=603.351mil|Location2.X=726.649mil|Location1.Y=2188.351mil|Location2.Y=2311.649mil|Absolute=True">Hole Size Constraint: (3.1mm &gt; 2.54mm) Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer Actual Hole Size = 3.1mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3618.351mil|Location2.X=3741.649mil|Location1.Y=4593.351mil|Location2.Y=4716.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3618.351mil|Location2.X=3741.649mil|Location1.Y=4593.351mil|Location2.Y=4716.649mil|Absolute=True">Hole Size Constraint: (3.1mm &gt; 2.54mm) Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer Actual Hole Size = 3.1mm</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5288.351mil|Location2.X=5411.649mil|Location1.Y=2188.351mil|Location2.Y=2311.649mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5288.351mil|Location2.X=5411.649mil|Location1.Y=2188.351mil|Location2.Y=2311.649mil|Absolute=True">Hole Size Constraint: (3.1mm &gt; 2.54mm) Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer Actual Hole Size = 3.1mm</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID1GDWCYVELN2ZW2HUXTWJW4APHY0HLNFT2Z51LJWKBPG3KGUWBN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=598.834mil|Location2.X=610.084mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=598.834mil|Location2.X=610.084mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator10-Hole(14.986mm,118.364mm) on Multi-Layer And Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=664.375mil|Location2.X=675.625mil|Location1.Y=4583.784mil|Location2.Y=4595.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=664.375mil|Location2.X=675.625mil|Location1.Y=4583.784mil|Location2.Y=4595.034mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator10-Hole(17.018mm,116.205mm) on Multi-Layer And Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=664.375mil|Location2.X=675.625mil|Location1.Y=4714.966mil|Location2.Y=4726.216mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=664.375mil|Location2.X=675.625mil|Location1.Y=4714.966mil|Location2.Y=4726.216mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer And Pad Designator10-Hole(17.018mm,120.269mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.97mil|Location2.X=721.22mil|Location1.Y=4603.78mil|Location2.Y=4615.03mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=709.97mil|Location2.X=721.22mil|Location1.Y=4603.78mil|Location2.Y=4615.03mil|Absolute=True">Hole To Hole Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer And Pad Designator10-Hole(18.415mm,116.84mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=729.916mil|Location2.X=741.166mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=729.916mil|Location2.X=741.166mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer And Pad Designator10-Hole(19.05mm,118.364mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=593.834mil|Location2.X=605.084mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=593.834mil|Location2.X=605.084mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator11-Hole(14.859mm,57.277mm) on Multi-Layer And Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=659.375mil|Location2.X=670.625mil|Location1.Y=2178.784mil|Location2.Y=2190.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=659.375mil|Location2.X=670.625mil|Location1.Y=2178.784mil|Location2.Y=2190.034mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator11-Hole(16.891mm,55.118mm) on Multi-Layer And Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=659.375mil|Location2.X=670.625mil|Location1.Y=2309.965mil|Location2.Y=2321.215mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=659.375mil|Location2.X=670.625mil|Location1.Y=2309.965mil|Location2.Y=2321.215mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer And Pad Designator11-Hole(16.891mm,59.182mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=704.97mil|Location2.X=716.22mil|Location1.Y=2198.78mil|Location2.Y=2210.03mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=704.97mil|Location2.X=716.22mil|Location1.Y=2198.78mil|Location2.Y=2210.03mil|Absolute=True">Hole To Hole Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer And Pad Designator11-Hole(18.288mm,55.753mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=724.916mil|Location2.X=736.166mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=724.916mil|Location2.X=736.166mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer And Pad Designator11-Hole(18.923mm,57.277mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3608.834mil|Location2.X=3620.084mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3608.834mil|Location2.X=3620.084mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator6-Hole(91.44mm,118.364mm) on Multi-Layer And Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.375mil|Location2.X=3685.625mil|Location1.Y=4583.784mil|Location2.Y=4595.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.375mil|Location2.X=3685.625mil|Location1.Y=4583.784mil|Location2.Y=4595.034mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator6-Hole(93.472mm,116.205mm) on Multi-Layer And Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.375mil|Location2.X=3685.625mil|Location1.Y=4714.966mil|Location2.Y=4726.216mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3674.375mil|Location2.X=3685.625mil|Location1.Y=4714.966mil|Location2.Y=4726.216mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer And Pad Designator6-Hole(93.472mm,120.269mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3719.97mil|Location2.X=3731.22mil|Location1.Y=4603.78mil|Location2.Y=4615.03mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3719.97mil|Location2.X=3731.22mil|Location1.Y=4603.78mil|Location2.Y=4615.03mil|Absolute=True">Hole To Hole Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer And Pad Designator6-Hole(94.869mm,116.84mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3739.916mil|Location2.X=3751.166mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3739.916mil|Location2.X=3751.166mil|Location1.Y=4653.471mil|Location2.Y=4664.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer And Pad Designator6-Hole(95.504mm,118.364mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5278.834mil|Location2.X=5290.084mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5278.834mil|Location2.X=5290.084mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator9-Hole(133.858mm,57.277mm) on Multi-Layer And Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5344.375mil|Location2.X=5355.625mil|Location1.Y=2178.784mil|Location2.Y=2190.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5344.375mil|Location2.X=5355.625mil|Location1.Y=2178.784mil|Location2.Y=2190.034mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator9-Hole(135.89mm,55.118mm) on Multi-Layer And Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5344.375mil|Location2.X=5355.625mil|Location1.Y=2309.965mil|Location2.Y=2321.215mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5344.375mil|Location2.X=5355.625mil|Location1.Y=2309.965mil|Location2.Y=2321.215mil|Absolute=True">Hole To Hole Clearance Constraint: (0.232mm &lt; 0.254mm) Between Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer And Pad Designator9-Hole(135.89mm,59.182mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5389.97mil|Location2.X=5401.22mil|Location1.Y=2198.78mil|Location2.Y=2210.03mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5389.97mil|Location2.X=5401.22mil|Location1.Y=2198.78mil|Location2.Y=2210.03mil|Absolute=True">Hole To Hole Clearance Constraint: (0.176mm &lt; 0.254mm) Between Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer And Pad Designator9-Hole(137.287mm,55.753mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5409.916mil|Location2.X=5421.166mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5409.916mil|Location2.X=5421.166mil|Location1.Y=2248.471mil|Location2.Y=2259.721mil|Absolute=True">Hole To Hole Clearance Constraint: (0.236mm &lt; 0.254mm) Between Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer And Pad Designator9-Hole(137.922mm,57.277mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDFXIDLII0RQOJEMY3L2ILHAG5PDUAK1YCGZ4DYO0FBZICHLOJTTL"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3194.375mil|Location2.X=3205.625mil|Location1.Y=4396.375mil|Location2.Y=4407.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3194.375mil|Location2.X=3205.625mil|Location1.Y=4396.375mil|Location2.Y=4407.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.051mm &lt; 0.254mm) Between Pad U3-13(80.645mm,112.293mm) on Bottom Layer And Pad U3-14(82.169mm,111.201mm) on Bottom Layer [Bottom Solder] Mask Sliver [0.051mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3194.375mil|Location2.X=3205.625mil|Location1.Y=3943.375mil|Location2.Y=3954.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3194.375mil|Location2.X=3205.625mil|Location1.Y=3943.375mil|Location2.Y=3954.625mil|Absolute=True">Minimum Solder Mask Sliver Constraint: (0.051mm &lt; 0.254mm) Between Pad U3-21(82.169mm,100.533mm) on Bottom Layer And Pad U3-22(80.645mm,99.441mm) on Bottom Layer [Bottom Solder] Mask Sliver [0.051mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDXVZENVOXH2PNDDMAZDGOIXLAUBM0IZWUXZMZ1OJGAY4UV1VUMUN"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5247.192mil|Location2.X=5258.442mil|Location1.Y=2211.756mil|Location2.Y=2225.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=5247.192mil|Location2.X=5258.442mil|Location1.Y=2211.756mil|Location2.Y=2225.341mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.169mm &lt; 0.254mm) Between Arc (135.89mm,57.15mm) on Top Overlay And Pad Designator9-Hole(135.89mm,57.15mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.169mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=562.192mil|Location2.X=573.442mil|Location1.Y=2211.756mil|Location2.Y=2225.341mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=562.192mil|Location2.X=573.442mil|Location1.Y=2211.756mil|Location2.Y=2225.341mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.169mm &lt; 0.254mm) Between Arc (16.891mm,57.15mm) on Top Overlay And Pad Designator11-Hole(16.891mm,57.15mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.169mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=567.192mil|Location2.X=578.442mil|Location1.Y=4616.756mil|Location2.Y=4630.342mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=567.192mil|Location2.X=578.442mil|Location1.Y=4616.756mil|Location2.Y=4630.342mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.169mm &lt; 0.254mm) Between Arc (17.018mm,118.237mm) on Top Overlay And Pad Designator10-Hole(17.018mm,118.237mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.169mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=817.255mil|Location2.X=828.505mil|Location1.Y=4042.095mil|Location2.Y=4054.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=817.255mil|Location2.X=828.505mil|Location1.Y=4042.095mil|Location2.Y=4054.57mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (19.685mm,102.108mm) on Top Overlay And Pad HD1-2(19.685mm,102.108mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=721.495mil|Location2.X=732.745mil|Location1.Y=4184.206mil|Location2.Y=4196.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=721.495mil|Location2.X=732.745mil|Location1.Y=4184.206mil|Location2.Y=4196.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (19.685mm,107.188mm) on Top Overlay And Pad HD1-1(19.685mm,107.188mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1064.09mil|Location2.X=1075.34mil|Location1.Y=2509.09mil|Location2.Y=2520.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1064.09mil|Location2.X=1075.34mil|Location1.Y=2509.09mil|Location2.Y=2520.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Arc (27.813mm,64.516mm) on Top Overlay And Pad C5-1(27.813mm,64.516mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.629mil|Location2.X=1064.879mil|Location1.Y=2635.246mil|Location2.Y=2646.496mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.629mil|Location2.X=1064.879mil|Location1.Y=2635.246mil|Location2.Y=2646.496mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Arc (27.813mm,67.081mm) on Top Overlay And Pad C5-2(27.813mm,67.056mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1169.09mil|Location2.X=1180.34mil|Location1.Y=2509.09mil|Location2.Y=2520.34mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1169.09mil|Location2.X=1180.34mil|Location1.Y=2509.09mil|Location2.Y=2520.34mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Arc (30.48mm,64.516mm) on Top Overlay And Pad C?-1(30.48mm,64.516mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.629mil|Location2.X=1169.879mil|Location1.Y=2635.246mil|Location2.Y=2646.496mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.629mil|Location2.X=1169.879mil|Location1.Y=2635.246mil|Location2.Y=2646.496mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Arc (30.48mm,67.081mm) on Top Overlay And Pad C?-2(30.48mm,67.056mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3577.192mil|Location2.X=3588.442mil|Location1.Y=4616.756mil|Location2.Y=4630.342mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3577.192mil|Location2.X=3588.442mil|Location1.Y=4616.756mil|Location2.Y=4630.342mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.169mm &lt; 0.254mm) Between Arc (93.472mm,118.237mm) on Top Overlay And Pad Designator6-Hole(93.472mm,118.237mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.169mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.617mil|Location2.X=1169.867mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.617mil|Location2.X=1169.867mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C?-1(30.48mm,64.516mm) on Multi-Layer And Track (29.464mm,64.516mm)(29.464mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.133mil|Location2.X=1241.383mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.133mil|Location2.X=1241.383mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C?-1(30.48mm,64.516mm) on Multi-Layer And Track (31.496mm,64.516mm)(31.496mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.617mil|Location2.X=1169.867mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1158.617mil|Location2.X=1169.867mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C?-2(30.48mm,67.056mm) on Multi-Layer And Track (29.464mm,64.516mm)(29.464mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.133mil|Location2.X=1241.383mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.133mil|Location2.X=1241.383mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C?-2(30.48mm,67.056mm) on Multi-Layer And Track (31.496mm,64.516mm)(31.496mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1744.611mil|Location2.X=1755.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1744.611mil|Location2.X=1755.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C1-1(45.339mm,104.52mm) on Bottom Layer And Track (44.323mm,100.203mm)(44.323mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1745.91mil|Location2.X=1757.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1745.91mil|Location2.X=1757.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C1-1(45.339mm,104.52mm) on Bottom Layer And Track (44.323mm,105.537mm)(46.355mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1814.139mil|Location2.X=1825.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1814.139mil|Location2.X=1825.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C1-1(45.339mm,104.52mm) on Bottom Layer And Track (46.355mm,100.203mm)(46.355mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1744.611mil|Location2.X=1755.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1744.611mil|Location2.X=1755.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C1-2(45.339mm,101.22mm) on Bottom Layer And Track (44.323mm,100.203mm)(44.323mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1745.91mil|Location2.X=1757.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1745.91mil|Location2.X=1757.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C1-2(45.339mm,101.22mm) on Bottom Layer And Track (44.323mm,100.203mm)(45.822mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1812.84mil|Location2.X=1824.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1812.84mil|Location2.X=1824.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C1-2(45.339mm,101.22mm) on Bottom Layer And Track (45.822mm,100.203mm)(46.355mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1814.139mil|Location2.X=1825.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1814.139mil|Location2.X=1825.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C1-2(45.339mm,101.22mm) on Bottom Layer And Track (46.355mm,100.203mm)(46.355mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1629.611mil|Location2.X=1640.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1629.611mil|Location2.X=1640.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C2-1(42.418mm,104.52mm) on Bottom Layer And Track (41.402mm,100.203mm)(41.402mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.91mil|Location2.X=1642.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.91mil|Location2.X=1642.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C2-1(42.418mm,104.52mm) on Bottom Layer And Track (41.402mm,105.537mm)(43.434mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.139mil|Location2.X=1710.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.139mil|Location2.X=1710.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C2-1(42.418mm,104.52mm) on Bottom Layer And Track (43.434mm,100.203mm)(43.434mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1629.611mil|Location2.X=1640.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1629.611mil|Location2.X=1640.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C2-2(42.418mm,101.22mm) on Bottom Layer And Track (41.402mm,100.203mm)(41.402mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.91mil|Location2.X=1642.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1630.91mil|Location2.X=1642.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C2-2(42.418mm,101.22mm) on Bottom Layer And Track (41.402mm,100.203mm)(42.901mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1697.84mil|Location2.X=1709.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1697.84mil|Location2.X=1709.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C2-2(42.418mm,101.22mm) on Bottom Layer And Track (42.901mm,100.203mm)(43.434mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.139mil|Location2.X=1710.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.139mil|Location2.X=1710.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C2-2(42.418mm,101.22mm) on Bottom Layer And Track (43.434mm,100.203mm)(43.434mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1859.611mil|Location2.X=1870.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1859.611mil|Location2.X=1870.861mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C3-1(48.26mm,104.52mm) on Bottom Layer And Track (47.244mm,100.203mm)(47.244mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1860.91mil|Location2.X=1872.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1860.91mil|Location2.X=1872.16mil|Location1.Y=4144.119mil|Location2.Y=4155.369mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C3-1(48.26mm,104.52mm) on Bottom Layer And Track (47.244mm,105.537mm)(49.276mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1929.139mil|Location2.X=1940.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1929.139mil|Location2.X=1940.389mil|Location1.Y=4075.87mil|Location2.Y=4087.12mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C3-1(48.26mm,104.52mm) on Bottom Layer And Track (49.276mm,100.203mm)(49.276mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1859.611mil|Location2.X=1870.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1859.611mil|Location2.X=1870.861mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C3-2(48.26mm,101.22mm) on Bottom Layer And Track (47.244mm,100.203mm)(47.244mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1860.91mil|Location2.X=1872.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1860.91mil|Location2.X=1872.16mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C3-2(48.26mm,101.22mm) on Bottom Layer And Track (47.244mm,100.203mm)(48.743mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1927.84mil|Location2.X=1939.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1927.84mil|Location2.X=1939.09mil|Location1.Y=3944.631mil|Location2.Y=3955.881mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.067mm &lt; 0.254mm) Between Pad C3-2(48.26mm,101.22mm) on Bottom Layer And Track (48.743mm,100.203mm)(49.276mm,100.203mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.067mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1929.139mil|Location2.X=1940.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1929.139mil|Location2.X=1940.389mil|Location1.Y=3945.95mil|Location2.Y=3957.2mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.066mm &lt; 0.254mm) Between Pad C3-2(48.26mm,101.22mm) on Bottom Layer And Track (49.276mm,100.203mm)(49.276mm,105.537mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.066mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2217.285mil|Location2.X=2224.952mil|Location1.Y=2549.285mil|Location2.Y=2556.952mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2217.285mil|Location2.X=2224.952mil|Location1.Y=2549.285mil|Location2.Y=2556.952mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C4-2(56.134mm,65.659mm) on Multi-Layer And Track (54.864mm,63.297mm)(57.379mm,65.811mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2192.271mil|Location2.X=2199.938mil|Location1.Y=2557.271mil|Location2.Y=2564.938mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2192.271mil|Location2.X=2199.938mil|Location1.Y=2557.271mil|Location2.Y=2564.938mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C4-2(56.134mm,65.659mm) on Multi-Layer And Track (54.864mm,64.135mm)(57.226mm,66.497mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2180.564mil|Location2.X=2188.231mil|Location1.Y=2580.564mil|Location2.Y=2588.231mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2180.564mil|Location2.X=2188.231mil|Location1.Y=2580.564mil|Location2.Y=2588.231mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad C4-2(56.134mm,65.659mm) on Multi-Layer And Track (54.864mm,65.024mm)(56.871mm,67.031mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2183.575mil|Location2.X=2194.825mil|Location1.Y=2604.112mil|Location2.Y=2615.362mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2183.575mil|Location2.X=2194.825mil|Location1.Y=2604.112mil|Location2.Y=2615.362mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.194mm &lt; 0.254mm) Between Pad C4-2(56.134mm,65.659mm) on Multi-Layer And Track (54.864mm,65.862mm)(56.515mm,67.513mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.194mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.617mil|Location2.X=1064.867mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.617mil|Location2.X=1064.867mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C5-1(27.813mm,64.516mm) on Multi-Layer And Track (26.797mm,64.516mm)(26.797mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1125.133mil|Location2.X=1136.383mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1125.133mil|Location2.X=1136.383mil|Location1.Y=2534.375mil|Location2.Y=2545.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C5-1(27.813mm,64.516mm) on Multi-Layer And Track (28.829mm,64.516mm)(28.829mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.617mil|Location2.X=1064.867mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1053.617mil|Location2.X=1064.867mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C5-2(27.813mm,67.056mm) on Multi-Layer And Track (26.797mm,64.516mm)(26.797mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1125.133mil|Location2.X=1136.383mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1125.133mil|Location2.X=1136.383mil|Location1.Y=2634.375mil|Location2.Y=2645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad C5-2(27.813mm,67.056mm) on Multi-Layer And Track (28.829mm,64.516mm)(28.829mm,67.056mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1799.375mil|Location2.X=1810.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1799.375mil|Location2.X=1810.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.073mm &lt; 0.254mm) Between Pad J3-2(45.847mm,66.294mm) on Multi-Layer And Track (37.387mm,67.494mm)(46.887mm,67.494mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.073mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.375mil|Location2.X=1710.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1699.375mil|Location2.X=1710.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.073mm &lt; 0.254mm) Between Pad J3-3(43.307mm,66.294mm) on Multi-Layer And Track (37.387mm,67.494mm)(46.887mm,67.494mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.073mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1599.375mil|Location2.X=1610.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1599.375mil|Location2.X=1610.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.073mm &lt; 0.254mm) Between Pad J3-4(40.767mm,66.294mm) on Multi-Layer And Track (37.387mm,67.494mm)(46.887mm,67.494mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.073mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1499.375mil|Location2.X=1510.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1499.375mil|Location2.X=1510.625mil|Location1.Y=2645.191mil|Location2.Y=2656.441mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.073mm &lt; 0.254mm) Between Pad J3-5(38.227mm,66.294mm) on Multi-Layer And Track (37.387mm,67.494mm)(46.887mm,67.494mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.073mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1774.617mil|Location2.X=1785.867mil|Location1.Y=2404.375mil|Location2.Y=2415.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1774.617mil|Location2.X=1785.867mil|Location1.Y=2404.375mil|Location2.Y=2415.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.241mm &lt; 0.254mm) Between Pad R1-1(46.228mm,61.214mm) on Multi-Layer And Track (44.12mm,61.214mm)(45.009mm,61.214mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.241mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1504.133mil|Location2.X=1515.383mil|Location1.Y=2404.375mil|Location2.Y=2415.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1504.133mil|Location2.X=1515.383mil|Location1.Y=2404.375mil|Location2.Y=2415.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.241mm &lt; 0.254mm) Between Pad R1-2(37.338mm,61.214mm) on Multi-Layer And Track (38.557mm,61.214mm)(39.421mm,61.214mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.241mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=3944.138mil|Location2.Y=3955.388mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=3944.138mil|Location2.Y=3955.388mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad U1-1(32.152mm,100.824mm) on Bottom Layer And Track (33.652mm,99.774mm)(33.652mm,106.474mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=4034.69mil|Location2.Y=4045.94mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=4034.69mil|Location2.Y=4045.94mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad U1-2(32.152mm,103.124mm) on Bottom Layer And Track (33.652mm,99.774mm)(33.652mm,106.474mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=4125.242mil|Location2.Y=4136.492mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1311.382mil|Location2.X=1322.632mil|Location1.Y=4125.242mil|Location2.Y=4136.492mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad U1-3(32.152mm,105.424mm) on Bottom Layer And Track (33.652mm,99.774mm)(33.652mm,106.474mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1437.367mil|Location2.X=1448.617mil|Location1.Y=3989.414mil|Location2.Y=4000.664mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1437.367mil|Location2.X=1448.617mil|Location1.Y=3989.414mil|Location2.Y=4000.664mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad U1-4(37.952mm,103.124mm) on Bottom Layer And Track (36.452mm,99.774mm)(36.452mm,106.474mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1193.98mil|Location2.X=1207.355mil|Location1.Y=3573.888mil|Location2.Y=3585.138mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1193.98mil|Location2.X=1207.355mil|Location1.Y=3573.888mil|Location2.Y=3585.138mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.2mm &lt; 0.254mm) Between Pad U2-20(30.861mm,91.948mm) on Multi-Layer And Text "3.3V" (31.337mm,87.732mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.2mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2431.167mil|Location2.X=2438.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2431.167mil|Location2.X=2438.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-1(62.357mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.167mil|Location2.X=2978.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.167mil|Location2.X=2978.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-10(76.073mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3031.167mil|Location2.X=3038.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3031.167mil|Location2.X=3038.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-11(77.597mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.167mil|Location2.X=3098.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.167mil|Location2.X=3098.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-12(79.121mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.167mil|Location2.X=3158.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.167mil|Location2.X=3158.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-13(80.645mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4354.167mil|Location2.Y=4361.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4354.167mil|Location2.Y=4361.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-14(82.169mm,111.201mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4294.167mil|Location2.Y=4301.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4294.167mil|Location2.Y=4301.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-15(82.169mm,109.677mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4234.167mil|Location2.Y=4241.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4234.167mil|Location2.Y=4241.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-16(82.169mm,108.153mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4174.167mil|Location2.Y=4181.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4174.167mil|Location2.Y=4181.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-17(82.169mm,106.629mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4114.167mil|Location2.Y=4121.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4114.167mil|Location2.Y=4121.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-18(82.169mm,105.105mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4054.167mil|Location2.Y=4061.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=4054.167mil|Location2.Y=4061.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-19(82.169mm,103.581mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2491.167mil|Location2.X=2498.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2491.167mil|Location2.X=2498.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-2(63.881mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=3994.167mil|Location2.Y=4001.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=3994.167mil|Location2.Y=4001.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-20(82.169mm,102.057mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=3934.167mil|Location2.Y=3941.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3231.167mil|Location2.X=3238.833mil|Location1.Y=3934.167mil|Location2.Y=3941.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-21(82.169mm,100.533mm) on Bottom Layer And Track (82.169mm,99.466mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.167mil|Location2.X=3158.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3151.167mil|Location2.X=3158.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-22(80.645mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.167mil|Location2.X=3098.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.167mil|Location2.X=3098.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-23(79.121mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3031.167mil|Location2.X=3038.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3031.167mil|Location2.X=3038.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-24(77.597mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.167mil|Location2.X=2978.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2971.167mil|Location2.X=2978.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-25(76.073mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2911.167mil|Location2.X=2918.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2911.167mil|Location2.X=2918.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-26(74.549mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2851.167mil|Location2.X=2858.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2851.167mil|Location2.X=2858.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-27(73.025mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.167mil|Location2.X=2798.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.167mil|Location2.X=2798.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-28(71.501mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2731.167mil|Location2.X=2738.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2731.167mil|Location2.X=2738.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-29(69.977mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2551.167mil|Location2.X=2558.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2551.167mil|Location2.X=2558.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-3(65.405mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2671.167mil|Location2.X=2678.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2671.167mil|Location2.X=2678.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-30(68.453mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2611.167mil|Location2.X=2618.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2611.167mil|Location2.X=2618.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-31(66.929mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2551.167mil|Location2.X=2558.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2551.167mil|Location2.X=2558.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-32(65.405mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2491.167mil|Location2.X=2498.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2491.167mil|Location2.X=2498.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-33(63.881mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2431.167mil|Location2.X=2438.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2431.167mil|Location2.X=2438.833mil|Location1.Y=3912.167mil|Location2.Y=3919.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-34(62.357mm,99.441mm) on Bottom Layer And Track (55.118mm,99.466mm)(82.169mm,99.466mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2611.167mil|Location2.X=2618.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2611.167mil|Location2.X=2618.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-4(66.929mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2671.167mil|Location2.X=2678.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2671.167mil|Location2.X=2678.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-5(68.453mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2731.167mil|Location2.X=2738.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2731.167mil|Location2.X=2738.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-6(69.977mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.167mil|Location2.X=2798.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2791.167mil|Location2.X=2798.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-7(71.501mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2851.167mil|Location2.X=2858.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2851.167mil|Location2.X=2858.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-8(73.025mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2911.167mil|Location2.X=2918.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2911.167mil|Location2.X=2918.833mil|Location1.Y=4417.167mil|Location2.Y=4424.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad U3-9(74.549mm,112.293mm) on Bottom Layer And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDZ55QIRGACB4HB0BD1ED3GMI5SQ4RWHQK0RC1WNJQRNABOV2IKNG"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1191.168mil|Location2.X=1198.835mil|Location1.Y=3511.509mil|Location2.Y=3519.176mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1191.168mil|Location2.X=1198.835mil|Location1.Y=3511.509mil|Location2.Y=3519.176mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "3.3V" (31.337mm,87.732mm) on Top Overlay And Track (25.87mm,89.408mm)(31.585mm,89.408mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.875mil|Location2.X=1242.125mil|Location1.Y=3462.304mil|Location2.Y=3473.554mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1230.875mil|Location2.X=1242.125mil|Location1.Y=3462.304mil|Location2.Y=3473.554mil|Absolute=True">Silk To Silk Clearance Constraint: (0.102mm &lt; 0.254mm) Between Text "3.3V" (31.337mm,87.732mm) on Top Overlay And Track (31.585mm,79.248mm)(31.585mm,89.408mm) on Top Overlay Silk Text to Silk Clearance [0.102mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3088.93mil|Location2.X=3096.597mil|Location1.Y=3467.167mil|Location2.Y=3474.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3088.93mil|Location2.X=3096.597mil|Location1.Y=3467.167mil|Location2.Y=3474.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "B12" (79.692mm,87.869mm) on Top Overlay And Track (78.156mm,88.163mm)(83.236mm,88.163mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.193mil|Location2.X=3098.86mil|Location1.Y=3170.382mil|Location2.Y=3178.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.193mil|Location2.X=3098.86mil|Location1.Y=3170.382mil|Location2.Y=3178.048mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "GND" (79.75mm,78.207mm) on Top Overlay And Track (78.156mm,80.543mm)(83.236mm,80.543mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.193mil|Location2.X=3098.86mil|Location1.Y=3170.382mil|Location2.Y=3178.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3091.193mil|Location2.X=3098.86mil|Location1.Y=3170.382mil|Location2.Y=3178.048mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "GND" (79.75mm,78.207mm) on Top Overlay And Track (78.156mm,80.564mm)(83.236mm,80.564mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2156.875mil|Location2.X=2168.125mil|Location1.Y=4415.375mil|Location2.Y=4426.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2156.875mil|Location2.X=2168.125mil|Location1.Y=4415.375mil|Location2.Y=4426.625mil|Absolute=True">Silk To Silk Clearance Constraint: (0.127mm &lt; 0.254mm) Between Text "HC-05" (54.864mm,112.293mm) on Bottom Overlay And Track (55.118mm,112.293mm)(82.169mm,112.293mm) on Bottom Overlay Silk Text to Silk Clearance [0.127mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2157.059mil|Location2.X=2168.309mil|Location1.Y=4336.514mil|Location2.Y=4347.764mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2157.059mil|Location2.X=2168.309mil|Location1.Y=4336.514mil|Location2.Y=4347.764mil|Absolute=True">Silk To Silk Clearance Constraint: (0.118mm &lt; 0.254mm) Between Text "HC-05" (54.864mm,112.293mm) on Bottom Overlay And Track (55.118mm,99.466mm)(55.118mm,112.293mm) on Bottom Overlay Silk Text to Silk Clearance [0.118mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1189.93mil|Location2.X=1197.597mil|Location1.Y=3116.167mil|Location2.Y=3123.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1189.93mil|Location2.X=1197.597mil|Location1.Y=3116.167mil|Location2.Y=3123.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "VBAT" (31.458mm,78.279mm) on Top Overlay And Track (25.87mm,79.248mm)(31.585mm,79.248mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1189.93mil|Location2.X=1197.597mil|Location1.Y=3116.167mil|Location2.Y=3123.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1189.93mil|Location2.X=1197.597mil|Location1.Y=3116.167mil|Location2.Y=3123.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "VBAT" (31.458mm,78.279mm) on Top Overlay And Track (25.87mm,79.248mm)(31.585mm,79.248mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1234.667mil|Location2.X=1242.333mil|Location1.Y=3124.022mil|Location2.Y=3131.689mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\ALtium\BTL_TKHTN\PCB_Project\PCB1.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1234.667mil|Location2.X=1242.333mil|Location1.Y=3124.022mil|Location2.Y=3131.689mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "VBAT" (31.458mm,78.279mm) on Top Overlay And Track (31.585mm,79.248mm)(31.585mm,89.408mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

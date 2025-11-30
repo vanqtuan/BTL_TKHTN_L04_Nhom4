@@ -1,0 +1,16 @@
+Added Pin To Net: NetName=GND Pin=U2-19
+Added Pin To Net: NetName=+3.3V Pin=U2-20
+Added Pin To Net: NetName=+3.3V Pin=U2-38
+Added Pin To Net: NetName=GND Pin=U2-39
+Added Pin To Net: NetName=GND Pin=U2-40
+Added Pin To Net: NetName=GND Pin=U3-13
+Added Pin To Net: NetName=GND Pin=U3-22
+Added Pin To Net: NetName=HC05_RX Pin=U2-6
+Added Pin To Net: NetName=HC05_RX Pin=U3-2
+Added Net: Name=HC05_RX
+Added Pin To Net: NetName=HC05_TX Pin=U2-7
+Added Pin To Net: NetName=HC05_TX Pin=U3-1
+Added Net: Name=HC05_TX
+Added Pin To Net: NetName=LED (32) Pin=U2-8
+Added Pin To Net: NetName=LED (32) Pin=U3-32
+Added Net: Name=LED (32)

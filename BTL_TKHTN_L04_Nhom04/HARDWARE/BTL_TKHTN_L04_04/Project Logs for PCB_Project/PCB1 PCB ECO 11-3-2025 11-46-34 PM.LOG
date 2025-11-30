@@ -1,0 +1,5 @@
+Added Pin To Net: NetName=HC-05 RX Pin=U?-6
+Added Net: Name=HC-05 RX
+Added Pin To Net: NetName=HC-05 TX Pin=U?-7
+Added Net: Name=HC-05 TX
+Added Member To Class: ClassName=Sheet1 Member=Component U? HC-05

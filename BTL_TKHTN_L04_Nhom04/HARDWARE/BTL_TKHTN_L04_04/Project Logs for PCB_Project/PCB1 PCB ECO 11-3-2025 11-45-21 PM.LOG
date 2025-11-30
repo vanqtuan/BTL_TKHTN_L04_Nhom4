@@ -1,0 +1,12 @@
+Removed Pin From Net: NetName=+3.3V Pin=U2-12
+Removed Pin From Net: NetName=GND Pin=U2-13
+Removed Pin From Net: NetName=GND Pin=U2-21
+Removed Pin From Net: NetName=GND Pin=U2-22
+Removed Member From Class: ClassName=Sheet1 Member=U2
+Change Component Footprint: Designator=U? Old Footprint=Stm32 BluePill New Footprint=HC-05
+Change Component Comment : Designator=U? Old Comment=STM32F103C8T6 New Comment=HC-05
+Added Component: Designator=U?(Stm32 BluePill)
+Added Pin To Net: NetName=+3.3V Pin=U?-13
+Added Pin To Net: NetName=GND Pin=U?-21
+Added Member To Class: ClassName=Sheet1 Member=Component U? HC-05
+Added Member To Class: ClassName=Sheet1 Member=Component U? STM32F103C8T6

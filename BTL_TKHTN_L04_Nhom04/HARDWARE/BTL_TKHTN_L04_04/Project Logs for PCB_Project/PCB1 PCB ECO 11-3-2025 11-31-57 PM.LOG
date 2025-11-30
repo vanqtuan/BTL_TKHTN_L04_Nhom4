@@ -1,0 +1,13 @@
+Change Designator: Invalid Designator
+Change Component Designator: OldDesignator=U? NewDesignator=U2
+Added Pin To Net: NetName=+3.3V Pin=U2-12
+Added Pin To Net: NetName=GND Pin=U2-13
+Added Pin To Net: NetName=GND Pin=U2-21
+Added Pin To Net: NetName=GND Pin=U2-22
+Added Pin To Net: NetName=HC-05 LED(32) Pin=U2-32
+Added Net: Name=HC-05 LED(32)
+Added Pin To Net: NetName=HC-05 RX Pin=U2-2
+Added Net: Name=HC-05 RX
+Added Pin To Net: NetName=HC-05 TX Pin=U2-1
+Added Net: Name=HC-05 TX
+Add Class Member: Failed to add class member : Component  STM32F103C8T6

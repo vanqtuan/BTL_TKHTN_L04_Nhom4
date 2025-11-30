@@ -1,0 +1,14 @@
+Removed Member From Class: ClassName=Sheet1 Member=DHT?
+Added Component: Designator=JP?(JP 1x3 CT)
+Add component (AddParameter): Name = "Chung_Loai"; Value = "C?m"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Don_Vi"; Value = "Con"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Ghi_Chu"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Kieu_Chan"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Ma_Hang"; Value = "MH004006"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Ten_Linh_Kien"; Value = "Jump Ðon Cái 2.54MM 1x20P Th?ng"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5 Pin=JP?-1
+Added Pin To Net: NetName=GND Pin=JP?-3
+Added Pin To Net: NetName=DHT_22_Data Pin=JP?-2
+Added Pin To Net: NetName=DHT_22_Data Pin=U2-26
+Added Net: Name=DHT_22_Data
+Added Member To Class: ClassName=Sheet1 Member=Component JP? DHT-22

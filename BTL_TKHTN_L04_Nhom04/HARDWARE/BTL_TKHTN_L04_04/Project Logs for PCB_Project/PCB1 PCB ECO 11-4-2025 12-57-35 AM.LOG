@@ -1,0 +1,32 @@
+Change Component Comment : Designator=J? Old Comment=B8B-XH-A(LF)(SN) New Comment=LCD TFT 1.8inch - ST7735s
+Change Component Designator: OldDesignator=J? NewDesignator=J1
+Added Component: Designator=J2(CON2_100_B2B-XH-A_TH_ST)
+Add component (AddParameter): Name = "Alternate Part Number-1"; Value = "NA"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case/Package"; Value = "TH-CON"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Crimp Part Number"; Value = "ASXHSXH22K51"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "JST"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "B2B-XH-A(LF)(SN)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Mating Part Number"; Value = "XHP-2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number-1"; Value = "B2B-XH-A(LF)(SN)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier-1"; Value = "SP ROAD"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=+5 Pin=J1-1
+Added Pin To Net: NetName=+5 Pin=J1-7
+Added Pin To Net: NetName=GND Pin=J1-8
+Added Pin To Net: NetName=+5 Pin=J2-1
+Added Pin To Net: NetName=GND Pin=J2-2
+Added Pin To Net: NetName=TFT_CS Pin=J1-2
+Added Pin To Net: NetName=TFT_CS Pin=U2-35
+Added Net: Name=TFT_CS
+Added Pin To Net: NetName=TFT_DC Pin=J1-3
+Added Pin To Net: NetName=TFT_DC Pin=U2-34
+Added Net: Name=TFT_DC
+Added Pin To Net: NetName=TFT_RST Pin=J1-4
+Added Pin To Net: NetName=TFT_RST Pin=U2-33
+Added Net: Name=TFT_RST
+Added Pin To Net: NetName=TFT_SCL Pin=J1-6
+Added Pin To Net: NetName=TFT_SCL Pin=U2-30
+Added Net: Name=TFT_SCL
+Added Pin To Net: NetName=TFT_SDA Pin=J1-5
+Added Pin To Net: NetName=TFT_SDA Pin=U2-32
+Added Net: Name=TFT_SDA
+Added Member To Class: ClassName=Sheet1 Member=Component J2 Fan 5V

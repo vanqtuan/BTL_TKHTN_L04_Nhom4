@@ -1,0 +1,2 @@
+Removed Pin From Net: NetName=Dust_Control Pin=U2-25
+Added Pin To Net: NetName=Dust_Control Pin=U2-28

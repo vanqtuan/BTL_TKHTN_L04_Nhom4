@@ -1,0 +1,54 @@
+Removed Member From Class: ClassName=Sheet1 Member=J?
+Added Component: Designator=C4(Tu hoa 5mm)
+Add component (AddParameter): Name = "Chung_Loai"; Value = "C?m"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Don_Vi"; Value = "Con"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Kieu_Chan"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Ma_Hang"; Value = "MH001348"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "So_Chan"; Value = "2"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Ten_Linh_Kien"; Value = "T? Hóa 220uF 16V 6x11MM"; VariantName = "[No Variations]"
+Added Component: Designator=J3(CON6_100_B6B-XH-A_TH_ST)
+Add component (AddParameter): Name = "Alternate Part Number-1"; Value = "NA"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Case/Package"; Value = "TH-CON"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Crimp Part Number"; Value = "ASXHSXH22K51"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "JST"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer Part Number"; Value = "B6B-XH-A(LF)(SN)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Mating Part Number"; Value = "XHP-6"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier Part Number-1"; Value = "B6B-XH-A(LF)(SN)"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Supplier-1"; Value = "ARROW"; VariantName = "[No Variations]"
+Added Component: Designator=R46(R1/4W)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "Resistor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "1K"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=C4-2
+Added Pin To Net: NetName=GND Pin=J3-2
+Added Pin To Net: NetName=GND Pin=J3-4
+Added Pin To Net: NetName=+5 Pin=J3-6
+Added Pin To Net: NetName=+5 Pin=R46-2
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(204, 0, 0)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(204, 65, 37)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(111, 168, 220)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(39, 78, 19)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(147, 196, 125)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(147, 196, 125)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(147, 196, 125)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(246, 178, 107)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(246, 178, 107)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(246, 178, 107)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(246, 178, 107)
+Change Net Color : Old Net Color=RGB(158, 161, 117) New Net Color=RGB(246, 178, 107)
+Added Pin To Net: NetName=Dust_Control Pin=J3-3
+Added Pin To Net: NetName=Dust_Control Pin=U2-28
+Added Net: Name=Dust_Control
+Added Pin To Net: NetName=Dust_Data Pin=J3-5
+Added Pin To Net: NetName=Dust_Data Pin=U2-27
+Added Net: Name=Dust_Data
+Added Pin To Net: NetName=NetC4_1 Pin=C4-1
+Added Pin To Net: NetName=NetC4_1 Pin=J3-1
+Added Pin To Net: NetName=NetC4_1 Pin=R46-1
+Added Net: Name=NetC4_1
+Added Member To Class: ClassName=Sheet1 Member=Component C4 220uF
+Added Member To Class: ClassName=Sheet1 Member=Component J3 Dust sensor
+Added Member To Class: ClassName=Sheet1 Member=Component R46 Res1
